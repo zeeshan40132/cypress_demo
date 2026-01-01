@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      width: 420px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      display: inline-block;
+      margin: 8px;
+      padding: 10px 16px;
+      background: #667eea;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: #5a67d8;
+    }
+
+    /* Logout Button */
+    #logoutBtn {
+      display: block;
+      margin: 25px auto 0;
+      padding: 10px 24px;
+      background: #e53e3e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #logoutBtn:hover {
+      background: #c53030;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Welcome to the Dashboard!</h1>
+
+    <nav>
+      <a href="profile.html" id="profileLink">Profile</a>
+      <a href="about.html" id="aboutLink">About</a>
+      <a href="settings.html" id="settings">Settings</a>
+      <a href="help.html" id="help">Help</a>
+
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </div>
+
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>

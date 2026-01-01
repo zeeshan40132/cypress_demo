@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Registration</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+      width: 360px;
+      background: #ffffff;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      margin-top: 12px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+      transition: border 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #667eea;
+    }
+
+    .terms {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    #registerBtn {
+      background: #667eea;
+      color: white;
+    }
+
+    #registerBtn:hover:not(:disabled) {
+      background: #5a67d8;
+    }
+
+    #resetBtn {
+      background: #e2e8f0;
+      color: #333;
+    }
+
+    #resetBtn:hover {
+      background: #cbd5e0;
+    }
+
+    .error {
+      color: #e53e3e;
+      font-size: 13px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .success {
+      margin-top: 15px;
+      text-align: center;
+      color: #38a169;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Create Account</h2>
+
+    <!-- Username -->
+    <label for="regUsername">Username</label>
+    <input id="regUsername" type="text" placeholder="Enter username" />
+    <div id="userError" class="error">Username is required</div>
+
+    <!-- Password -->
+    <label for="regPassword">Password</label>
+    <input id="regPassword" type="password" placeholder="Minimum 6 characters" />
+    <div id="passError" class="error">
+      Password must be at least 6 characters
+    </div>
+
+    <!-- Terms -->
+    <div class="terms">
+      <input type="checkbox" id="termsCheckbox" />
+      <label for="termsCheckbox">I agree to the Terms & Conditions</label>
+    </div>
+
+    <!-- Buttons -->
+    <button id="registerBtn" disabled>Register</button>
+    <button id="resetBtn" type="button">Reset</button>
+
+    <!-- Success -->
+    <div id="successMsg" class="success">
+      🎉 Registration Successful
+    </div>
+  </div>
+<script>
+  const username = document.getElementById("regUsername");
+  const password = document.getElementById("regPassword");
+  const terms = document.getElementById("termsCheckbox");
+  const registerBtn = document.getElementById("registerBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const userError = document.getElementById("userError");
+  const passError = document.getElementById("passError");
+  const successMsg = document.getElementById("successMsg");
+
+  function validateForm() {
+    const isValid =
+      username.value.trim() !== "" &&
+      password.value.length >= 6 &&
+      terms.checked;
+
+    registerBtn.disabled = !isValid;
+  }
+
+  username.addEventListener("input", () => {
+    userError.style.display = "none";
+    validateForm();
+  });
+
+  password.addEventListener("input", () => {
+    if (password.value.length > 0 && password.value.length < 6) {
+      passError.style.display = "block";
+    } else {
+      passError.style.display = "none";
+    }
+    validateForm();
+  });
+
+  terms.addEventListener("change", validateForm);
+
+  registerBtn.addEventListener("click", () => {
+    // Final safety validation
+    if (password.value.length < 6) {
+      passError.style.display = "block";
+      successMsg.style.display = "none";
+      return;
+    }
+
+    userError.style.display = "none";
+    passError.style.display = "none";
+
+    successMsg.style.display = "block";
+
+    // ✅ REQUIRED FOR INTEGRATION TEST
+    setTimeout(() => {
+      window.location.href = "success.html";
+    }, 1200);
+  });
+
+  resetBtn.addEventListener("click", () => {
+    username.value = "";
+    password.value = "";
+    terms.checked = false;
+
+    userError.style.display = "none";
+    passError.style.display = "none";
+    successMsg.style.display = "none";
+
+    registerBtn.disabled = true;
+  });
+</script>
+
+
+
+
+</body>
+</html>
